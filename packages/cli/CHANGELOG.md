@@ -1,5 +1,21 @@
 # @acanowl/cli
 
+## 1.0.7
+
+### Patch Changes
+
+- Updated dependencies
+  - @acanowl/types@1.2.1
+  - @acanowl/utils@1.3.3
+
+## 1.0.6
+
+### Patch Changes
+
+- Updated dependencies
+  - @acanowl/types@2.0.0
+  - @acanowl/utils@2.0.0
+
 ## 1.0.5
 
 ### Patch Changes

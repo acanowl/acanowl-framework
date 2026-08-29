@@ -1,5 +1,17 @@
 # @acanowl/types
 
+## 1.2.1
+
+### Patch Changes
+
+- 新增 ts 类型与通用函数
+
+## 2.0.0
+
+### Major Changes
+
+- 新增类型和方法
+
 ## 1.2.0
 
 ### Minor Changes

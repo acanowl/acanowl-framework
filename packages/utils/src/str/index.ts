@@ -21,38 +21,54 @@ export const getDecimalLength = (str: unknown, n?: number): number => {
 }
 
 /**
- * 获取url参数
- * @group String
- * @param {string} url 地址
- * @returns {PlainObject}
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/str/getUrlParams.md}
+ * 获取当前页面 URL 的查询参数并返回一个对象。
+ *
+ * @param {string} [url] 可选地址；不传时默认读取当前页面 URL
+ * @returns {PlainObject} 查询参数对象，键为参数名，值为参数值
  */
-export const getUrlParams = (url: string): PlainObject => {
-  const params: PlainObject = {}
-  const regex = /[?&]([^&#=]+)=([^&#?]*)/g
-  let match: RegExpExecArray | null
-  while ((match = regex.exec(url)) !== null) {
-    params[match[1]] = match[2]
+export const getQueryParams = (url?: string): PlainObject => {
+  const targetUrl = url ?? window.location.href
+  const parsedUrl = new URL(targetUrl, window.location.origin)
+
+  const queryString = parsedUrl.search.startsWith('?') ? parsedUrl.search.substring(1) : parsedUrl.search
+  const params = new URLSearchParams(queryString)
+  const queryObj: PlainObject = {}
+
+  params.forEach((value, key) => {
+    queryObj[key] = value
+  })
+
+  if (parsedUrl.hash.includes('?')) {
+    const hashQuery = parsedUrl.hash.split('?')[1] || ''
+    const hashParams = new URLSearchParams(hashQuery)
+    hashParams.forEach((value, key) => {
+      queryObj[key] = value
+    })
   }
-  return params
+
+  return queryObj
 }
 
 /**
- * 获取url参数指定key值
- * @group String
- * @param {string} url 地址
- * @param {string} key 参数
- * @returns {string}
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/str/getUrlParamsByKey.md}
+ * 获取当前页面 URL 中指定Key的值
+ * @param {string} key 指定Key
+ * @param {string} [url] 可选地址；不传时默认读取当前页面 URL
+ * @returns {string} 查询参数值
  */
-export const getUrlParamsByKey = (url: string, key: string): string => {
-  const params = getUrlParams(url)
-  return hasKey(params, key) ? ((params[key] || '') as string) : ''
+export const getQueryParamsByKey = (key: string, url?: string): string => {
+  const value = getQueryParams(url)[key]
+  return typeof value === 'string' ? value : ''
 }
+
+/**
+ * @deprecated 请使用 getQueryParams
+ */
+export const getUrlParams = (url?: string): PlainObject => getQueryParams(url)
+
+/**
+ * @deprecated 请使用 getQueryParamsByKey
+ */
+export const getUrlParamsByKey = (key: string, url?: string): string => getQueryParamsByKey(key, url)
 
 /**
  * 四舍五入
