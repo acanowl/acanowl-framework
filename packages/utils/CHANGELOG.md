@@ -1,4 +1,23 @@
-# Changelog
+# @acanowl/utils
+
+## 2.0.0
+
+### Major Changes
+
+- 全面重构 `@acanowl/utils` 并修复工具函数边界问题：
+
+  - `createConfig` / `createConfigList` 移除 `keyList` 参数，签名调整为 `(item, commonOptions?)` / `(arr, commonOptions?)`；输出字段固定为 `label` / `prop`，合并优先级为 `commonOptions < label/prop < 单列自定义配置`。
+  - `ConfigItem`、`ConfigList`、`ConfigObject`、`ConfigLabel` 类型迁移到本包 `arr` 模块。
+  - `errorCatch` 返回类型调整为 `unknown`。
+  - 修复 `deepMerge` 假值覆盖/共享引用/原型污染/循环引用、`deepClone` 循环引用与稀疏数组、`roundNumber` 科学计数法与极大指数、`dateFormat` / `formatDate` 非法日期、`getQueryParams` 无 window 环境与 hash 解析、`flattenArray` 深层嵌套栈溢出、`hasKey(null)` 等边界问题。
+  - 单元测试改为直接测试源码并按导出函数拆分 `describe`（共 170 条用例）；文档示例改为由 TypeDoc 插件从 `*.spec.ts` 自动注入。
+  - 移除已废弃的 `getUrlParams` / `getUrlParamsByKey`，请使用 `getQueryParams` / `getQueryParamsByKey`。
+  - 完善 `exports`（ESM/CJS + d.ts）与 `sideEffects: false`，构建改为非压缩并输出 sourcemap；移除未使用的 `@babel/parser`、`vue` 依赖。
+
+### Patch Changes
+
+- Updated dependencies
+  - @acanowl/types@2.0.0
 
 ## 1.3.3
 
@@ -7,17 +26,6 @@
 - 新增 ts 类型与通用函数
 - Updated dependencies
   - @acanowl/types@1.2.1
-
-## 2.0.0
-
-### Major Changes
-
-- 新增类型和方法
-
-### Patch Changes
-
-- Updated dependencies
-  - @acanowl/types@2.0.0
 
 ## 1.3.2
 

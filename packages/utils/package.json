@@ -1,6 +1,6 @@
 {
   "name": "@acanowl/utils",
-  "version": "1.3.3",
+  "version": "2.0.0",
   "description": "CAN utils with TypeScript",
   "type": "module",
   "main": "./dist/index.cjs",

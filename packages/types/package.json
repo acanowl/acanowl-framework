@@ -1,6 +1,6 @@
 {
   "name": "@acanowl/types",
-  "version": "1.2.1",
+  "version": "2.0.0",
   "description": "CAN generic TypeScript types",
   "type": "module",
   "types": "./dist/index.d.ts",
