@@ -9,8 +9,8 @@ const formatSlideTab = (data: object) => {
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: '@acanowl',
-  description: 'CAN, one framework for development',
+  title: '@acanowl废品站',
+  description: '徐仔的破烂回收站',
   base: '/',
   appearance: 'dark',
   markdown: {
@@ -22,7 +22,7 @@ export default defineConfig({
       lang: 'zh',
       dir: '/',
       title: '@acanowl',
-      description: 'acanowl-framework 文档站'
+      description: '徐仔的破烂回收站'
     }
   },
   lastUpdated: true,
@@ -56,12 +56,12 @@ export default defineConfig({
           root: {
             translations: {
               button: {
-                buttonText: '搜索文档',
-                buttonAriaLabel: '搜索文档'
+                buttonText: '翻翻垃圾',
+                buttonAriaLabel: '翻翻垃圾'
               },
               modal: {
-                noResultsText: '没有找到相关内容',
-                resetButtonTitle: '清除搜索',
+                noResultsText: '没有找到能用的东西',
+                resetButtonTitle: '换个垃圾桶找找',
                 footer: {
                   selectText: '选择',
                   navigateText: '切换'
@@ -72,7 +72,7 @@ export default defineConfig({
         }
       }
     },
-    socialLinks: [{ icon: 'github', link: 'https://github.com/acanowl/acanowl-framework' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/acanowl/acanowl-framework/tree/master/packages/utils' }],
     footer: {
       message: 'Released under the MIT License.',
       copyright: 'Copyright © 2025-present Hsu'

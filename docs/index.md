@@ -4,8 +4,8 @@ title: Home
 
 hero:
   name: '@acanowl'
-  text: acanowl-framework
-  tagline: CAN, one framework for development
+  text: '徐仔的破烂玩意儿'
+  tagline: Σ(っ °Д °;)っ
   actions:
     - theme: brand
       text: 'utils 快速指南'
@@ -14,6 +14,6 @@ hero:
       text: 'types 快速指南'
       link: api/types/src/README.md
     - theme: alt
-      text: GitHub
-      link: https://github.com/acanowl/acanowl-framework
+      text: Github
+      link: https://github.com/acanowl/acanowl-framework/blob/master/packages/utils
 ---
