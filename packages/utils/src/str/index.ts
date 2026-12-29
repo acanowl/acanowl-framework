@@ -1,5 +1,5 @@
 import type { PlainObject } from '@acanowl/types'
-import { hasKey, isDefined, isValidNumber, isValidString } from '../valid'
+import { isDefined, isValidNumber, isValidString } from '../valid'
 
 /**
  * 获取小数位长度
@@ -21,29 +21,41 @@ export const getDecimalLength = (str: unknown, n?: number): number => {
 }
 
 /**
+ * 解析查询字符串，忽略不含 `=` 的非键值片段
+ * @param {string} query 查询字符串，可包含前导 `?` 或 `#`
+ * @returns {PlainObject} 查询参数对象
+ */
+const parseQueryString = (query: string): PlainObject => {
+  const pairs = query
+    .replace(/^[?#]/, '')
+    .split(/[&?]/)
+    .filter((pair) => pair.includes('='))
+  const params = new URLSearchParams(pairs.join('&'))
+  const result: PlainObject = {}
+  params.forEach((value, key) => {
+    result[key] = value
+  })
+  return result
+}
+
+/**
  * 获取当前页面 URL 的查询参数并返回一个对象。
  *
  * @param {string} [url] 可选地址；不传时默认读取当前页面 URL
  * @returns {PlainObject} 查询参数对象，键为参数名，值为参数值
  */
 export const getQueryParams = (url?: string): PlainObject => {
-  const targetUrl = url ?? window.location.href
-  const parsedUrl = new URL(targetUrl, window.location.origin)
+  // utils 同时面向 Node 与浏览器，Node 环境下没有 window
+  const location = typeof window === 'undefined' ? undefined : window.location
+  const targetUrl = url ?? location?.href ?? ''
+  if (!targetUrl) return {}
 
-  const queryString = parsedUrl.search.startsWith('?') ? parsedUrl.search.substring(1) : parsedUrl.search
-  const params = new URLSearchParams(queryString)
-  const queryObj: PlainObject = {}
+  const parsedUrl = new URL(targetUrl, location?.origin ?? 'http://localhost')
 
-  params.forEach((value, key) => {
-    queryObj[key] = value
-  })
+  const queryObj = parseQueryString(parsedUrl.search)
 
   if (parsedUrl.hash.includes('?')) {
-    const hashQuery = parsedUrl.hash.split('?')[1] || ''
-    const hashParams = new URLSearchParams(hashQuery)
-    hashParams.forEach((value, key) => {
-      queryObj[key] = value
-    })
+    Object.assign(queryObj, parseQueryString(parsedUrl.hash.slice(parsedUrl.hash.indexOf('?'))))
   }
 
   return queryObj

@@ -56,19 +56,19 @@ import { getUrlParamsByKey } from '../../dist'
 describe('getUrlParamsByKey', () => {
   test('用例1-无参数', () => {
     const value = 'https://example.com/'
-    expect(getUrlParamsByKey(value, 'page')).toBe('')
+    expect(getUrlParamsByKey('page', value)).toBe('')
   })
   test('用例2-有效key', () => {
     const value = 'https://example.com/#/list?page=1&size=10'
-    expect(getUrlParamsByKey(value, 'page')).toBe('1')
+    expect(getUrlParamsByKey('page', value)).toBe('1')
   })
   test('用例3-无效key', () => {
     const value = 'https://example.com/list?page=1&size=10'
-    expect(getUrlParamsByKey(value, 'sort')).toBe('')
+    expect(getUrlParamsByKey('sort', value)).toBe('')
   })
   test('用例4-异常地址', () => {
     const value = 'https://example.com/#/list?page=1&size=10?sort=id&test&filter='
-    expect(getUrlParamsByKey(value, 'sort')).toBe('id')
+    expect(getUrlParamsByKey('sort', value)).toBe('id')
   })
 })
 
