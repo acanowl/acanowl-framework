@@ -7,6 +7,13 @@ const formatSlideTab = (data: object) => {
   return Object.keys(data).map((item) => ({ text: item.replace(reg, ''), link: `${item}/README.md` }))
 }
 
+const formatLogSlideTab = (data: object) => {
+  return Object.keys(data).map((item) => {
+    const modulesName = item.replace(reg, '')
+    return { text: modulesName, link: `log/${modulesName}/CHANGELOG.md` }
+  })
+}
+
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: '@acanowl废品站',
@@ -32,6 +39,10 @@ export default defineConfig({
       {
         text: '@acanowl 生态',
         items: formatSlideTab(navigation)
+      },
+      {
+        text: '@acanowl 更新日志',
+        items: formatLogSlideTab(navigation)
       },
       {
         text: 'GitHub',
