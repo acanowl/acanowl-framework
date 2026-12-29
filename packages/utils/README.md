@@ -15,7 +15,7 @@ pnpm add @acanowl/utils
 | `arr`    | `reducify`、`reducify2obj`、`createConfig`、`createConfigList`、`flattenArray`，以及配置类型 `ConfigItem` / `ConfigList` / `ConfigObject` / `ConfigLabel` |
 | `date`   | `dateFormat`、`formatDate`、`formatDateSeparator`、`parseDateStringWithTime`、`isTimestamp`                                                               |
 | `object` | `deepClone`、`deepMerge`                                                                                                                                  |
-| `str`    | `getQueryParams`、`getQueryParamsByKey`、`roundNumber`、`currency`、`getDecimalLength`（`getUrlParams` / `getUrlParamsByKey` 为已废弃别名）               |
+| `str`    | `getQueryParams`、`getQueryParamsByKey`、`roundNumber`、`currency`、`getDecimalLength`                                                                    |
 | `valid`  | `getObjectType` 及一组 `is*` / `isValid*` 类型守卫                                                                                                        |
 | `error`  | `errorCatch` 错误信息提取                                                                                                                                 |
 

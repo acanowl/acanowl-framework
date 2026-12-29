@@ -144,25 +144,6 @@ export const getQueryParamsByKey = (key: string, url?: string): string => {
 }
 
 /**
- * 获取 URL 查询参数（已废弃别名，等价于 getQueryParams）
- * @group String
- * @deprecated 请使用 getQueryParams
- * @param {string} [url] 可选地址；不传时默认读取当前页面 URL
- * @returns {PlainObject} 查询参数对象
- */
-export const getUrlParams = (url?: string): PlainObject => getQueryParams(url)
-
-/**
- * 获取 URL 中指定 Key 的值（已废弃别名，等价于 getQueryParamsByKey）
- * @group String
- * @deprecated 请使用 getQueryParamsByKey
- * @param {string} url 地址
- * @param {string} key 参数
- * @returns {string} 查询参数值
- */
-export const getUrlParamsByKey = (url: string, key: string): string => getQueryParamsByKey(key, url)
-
-/**
  * 四舍五入
  * 超出可处理范围（科学计数法指数绝对值 > 1000、小数位长度 > 1000）按非法输入返回 ''
  * @group String

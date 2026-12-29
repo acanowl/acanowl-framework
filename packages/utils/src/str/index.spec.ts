@@ -1,14 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  currency,
-  getDecimalLength,
-  getQueryParams,
-  getQueryParamsByKey,
-  getUrlParams,
-  getUrlParamsByKey,
-  roundNumber
-} from '../../src'
+import { currency, getDecimalLength, getQueryParams, getQueryParamsByKey, roundNumber } from '../../src'
 
 describe('getDecimalLength', () => {
   test('用例1-数字', () => {
@@ -88,32 +80,9 @@ describe('getQueryParamsByKey', () => {
   test('用例3-无效key', () => {
     expect(getQueryParamsByKey('sort', 'https://example.com/list?page=1&size=10')).toBe('')
   })
-})
-
-describe('getUrlParams', () => {
-  test('废弃别名等价于 getQueryParams', () => {
-    const value = 'https://example.com/list?page=1&size=10'
-    expect(getUrlParams(value)).toEqual(getQueryParams(value))
-    expect(getUrlParams(value)).toEqual({ page: '1', size: '10' })
-  })
-})
-
-describe('getUrlParamsByKey', () => {
-  test('用例1-无参数', () => {
-    const value = 'https://example.com/'
-    expect(getUrlParamsByKey(value, 'page')).toBe('')
-  })
-  test('用例2-有效key', () => {
-    const value = 'https://example.com/#/list?page=1&size=10'
-    expect(getUrlParamsByKey(value, 'page')).toBe('1')
-  })
-  test('用例3-无效key', () => {
-    const value = 'https://example.com/list?page=1&size=10'
-    expect(getUrlParamsByKey(value, 'sort')).toBe('')
-  })
   test('用例4-异常地址', () => {
     const value = 'https://example.com/#/list?page=1&size=10?sort=id&test&filter='
-    expect(getUrlParamsByKey(value, 'sort')).toBe('id')
+    expect(getQueryParamsByKey('sort', value)).toBe('id')
   })
 })
 
