@@ -69,4 +69,37 @@ describe('array config helpers', () => {
       { label: '年龄', prop: 'age' }
     ])
   })
+
+  test('createConfig-单列自定义配置优先于 commonOptions', () => {
+    expect(createConfig(['姓名', 'name', { a: 'custom', b: 'xx' }], { a: 'common', c: 'xx', d: 'xx' })).toEqual({
+      label: '姓名',
+      prop: 'name',
+      a: 'custom',
+      b: 'xx',
+      c: 'xx',
+      d: 'xx'
+    })
+  })
+
+  test('createConfigList-commonOptions 作为默认值，单列可覆盖', () => {
+    const list = createConfigList(
+      [
+        ['股东代码', 'stockAccount', { classify: 'text-gold' }],
+        ['行权代码', 'stockCode']
+      ],
+      { classify: 'text-title', labelClassify: 'label' }
+    )
+    expect(list).toEqual([
+      { label: '股东代码', prop: 'stockAccount', classify: 'text-gold', labelClassify: 'label' },
+      { label: '行权代码', prop: 'stockCode', classify: 'text-title', labelClassify: 'label' }
+    ])
+  })
+
+  test('createConfig-commonOptions 不覆盖元组生成的 label/prop', () => {
+    expect(createConfig(['姓名', 'name'], { label: '通用label', prop: '通用prop', classify: 'common' })).toEqual({
+      label: '姓名',
+      prop: 'name',
+      classify: 'common'
+    })
+  })
 })

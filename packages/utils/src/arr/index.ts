@@ -42,40 +42,35 @@ export const reducify2obj = (
 ): PlainObject => reducify(arr, (x: PlainObject, y: unknown, index: number) => ({ ...x, ...fn(y, index) }), initedValue)
 
 /**
- * 生成配置
+ * 生成配置（输出字段固定为 label / prop）
  * @group ArrayConfig
- * @param {ConfigItem} item 配置
- * @param {[string, string]} keyList 转换key列表
- * @param {PlainObject} commonOptions 通用配置
+ * @param {ConfigItem} item 配置（[label, prop, 单列自定义配置?]，label 为函数时取调用结果）
+ * @param {PlainObject} commonOptions 通用配置（作为默认值，会被元组字段与单列自定义配置覆盖）
  * @returns {T}
  * @example
  * ```更多示例```
  * {@include ../../../../docs/test/utils/arr/createConfig.md}
  */
-export const createConfig = <T = ConfigObject>(
-  item: ConfigItem,
-  keyList: [string, string] = ['label', 'prop'],
-  commonOptions: PlainObject = {}
-): T => {
-  const extraItem = item[keyList.length]
+export const createConfig = <T = ConfigObject>(item: ConfigItem, commonOptions: PlainObject = {}): T => {
+  const [label, prop, extraItem] = item
   const resolveValue = (value: unknown) => (isFunction(value) ? value() : value)
-  const config: PlainObject = {}
-  keyList.forEach((key, index) => {
-    config[key] = resolveValue(item[index])
-  })
+  const config: PlainObject = {
+    label: resolveValue(label),
+    prop: resolveValue(prop)
+  }
+  // 合并优先级：commonOptions（默认值） < 元组生成的 label/prop < 单列自定义配置
   return {
+    ...commonOptions,
     ...config,
-    ...(isPlainObject(extraItem) ? extraItem : {}),
-    ...commonOptions
+    ...(isPlainObject(extraItem) ? extraItem : {})
   } as T
 }
 
 /**
- * 生成列表配置
+ * 生成列表配置（输出字段固定为 label / prop）
  * @group ArrayConfig
  * @param {ConfigList} arr 配置列表
- * @param {[string, string]} keyList 转换key列表
- * @param {PlainObject} commonOptions 通用配置
+ * @param {PlainObject} commonOptions 通用配置（作为默认值，会被元组字段与单列自定义配置覆盖）
  * @returns {ConfigObject<T>[]}
  * @example
  * ```更多示例```
@@ -83,9 +78,8 @@ export const createConfig = <T = ConfigObject>(
  */
 export const createConfigList = <T = Record<string, unknown>>(
   arr: ConfigList,
-  keyList: [string, string] = ['label', 'prop'],
   commonOptions: PlainObject = {}
-): ConfigObject<T>[] => arr.map((item) => createConfig<ConfigObject<T>>(item, keyList, commonOptions))
+): ConfigObject<T>[] => arr.map((item) => createConfig<ConfigObject<T>>(item, commonOptions))
 
 /**
  * 数组扁平化（迭代实现，避免深层嵌套导致栈溢出）
