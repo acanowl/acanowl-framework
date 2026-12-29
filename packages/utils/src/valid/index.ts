@@ -1,4 +1,4 @@
-import type { GenFn, PlainObject } from '@acanowl/types'
+import type { PlainObject } from '@acanowl/types'
 
 /**
  * 类型判断
@@ -21,7 +21,12 @@ export const getObjectType = (value: unknown): string =>
  * ```更多示例```
  * {@include ../../../../docs/test/utils/valid/isPlainObject.md}
  */
-export const isPlainObject = (value: unknown): value is PlainObject => getObjectType(value) === 'Object'
+export const isPlainObject = (value: unknown): value is PlainObject => {
+  if (getObjectType(value) !== 'Object') return false
+  // 原型为 null（Object.create(null)）或 Object.prototype（含跨 iframe 场景）才是纯对象，排除类实例
+  const proto = Object.getPrototypeOf(value)
+  return proto === null || Object.getPrototypeOf(proto) === null
+}
 
 /**
  * 是否是数组
@@ -32,7 +37,7 @@ export const isPlainObject = (value: unknown): value is PlainObject => getObject
  * ```更多示例```
  * {@include ../../../../docs/test/utils/valid/isArray.md}
  */
-export const isArray = (value: unknown): value is Array<unknown> => getObjectType(value) === 'Array'
+export const isArray = (value: unknown): value is Array<unknown> => Array.isArray(value)
 
 /**
  * 是否是对象(不包括null, Date, RegExp)
@@ -88,7 +93,7 @@ export const isNumber = (value: unknown): value is number => getObjectType(value
  * ```更多示例```
  * {@include ../../../../docs/test/utils/valid/isValidNumber.md}
  */
-export const isValidNumber = (value: unknown): value is number => isNumber(value) && !isNaN(value)
+export const isValidNumber = (value: unknown): value is number => isNumber(value) && Number.isFinite(value)
 
 /**
  * 是否是非0数字
@@ -121,8 +126,7 @@ export const isBoolean = (value: unknown): value is boolean => getObjectType(val
  * ```更多示例```
  * {@include ../../../../docs/test/utils/valid/isFunction.md}
  */
-export const isFunction = <T = undefined>(value: unknown): value is GenFn<T> =>
-  ['AsyncFunction', 'Function'].indexOf(getObjectType(value)) > -1 || typeof value === 'function'
+export const isFunction = (value: unknown): value is (...args: unknown[]) => unknown => typeof value === 'function'
 
 /**
  * 是否是日期对象
@@ -142,7 +146,7 @@ export const isDate = (value: unknown): value is Date => getObjectType(value) ==
  * @returns {boolean} true | false
  * @example
  * ```更多示例```
- * {../../../../docs/test/utils/valid/isValidDate.md}
+ * {@include ../../../../docs/test/utils/valid/isValidDate.md}
  */
 export const isValidDate = (value: unknown): value is Date => isDate(value) && !isNaN(value.getTime())
 
@@ -189,4 +193,5 @@ export const isNull = (value: unknown): value is null => value === null
  * ```更多示例```
  * {@include ../../../../docs/test/utils/valid/hasKey.md}
  */
-export const hasKey = <T>(obj: T, key: PropertyKey): key is keyof T => Object.prototype.hasOwnProperty.call(obj, key)
+export const hasKey = <T>(obj: T, key: PropertyKey): key is keyof T =>
+  obj !== null && obj !== undefined && Object.prototype.hasOwnProperty.call(obj, key)

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { createConfig, createConfigList, flattenArray, reducify, reducify2obj } from '../../dist'
+import { createConfig, createConfigList, flattenArray, reducify, reducify2obj } from '../../src'
 
 describe('flattenArray', () => {
   test('用例1-空数组', () => {
@@ -19,23 +19,52 @@ describe('flattenArray', () => {
     const value = [1, [2, [3, [4, [5, [6, [7, ['8']]]]]]]]
     expect(flattenArray(value)).toEqual([1, 2, 3, 4, 5, 6, 7, '8'])
   })
+  test('用例4-深层嵌套不栈溢出', () => {
+    let value: unknown[] = [1]
+    for (let i = 0; i < 20000; i++) value = [value]
+    expect(flattenArray(value)).toEqual([1])
+  })
+  test('用例5-稀疏数组', () => {
+    const value: unknown[] = new Array(3)
+    value[0] = 1
+    const nested: unknown[] = new Array(3)
+    nested[0] = 2
+    nested[2] = 3
+    value[2] = nested
+    expect(flattenArray(value)).toEqual([1, 2, 3])
+  })
 })
 
 describe('array config helpers', () => {
   test('reducify', () => {
-    expect(reducify([1, 2, 3], (sum: number, value: number) => sum + value, 0)).toBe(6)
+    expect(reducify([1, 2, 3], (sum: number, value: unknown) => sum + Number(value), 0)).toBe(6)
   })
 
   test('reducify2obj', () => {
-    expect(reducify2obj([['a', 1], ['b', 2]])).toEqual({ a: 1, b: 2 })
+    expect(
+      reducify2obj([
+        ['a', 1],
+        ['b', 2]
+      ])
+    ).toEqual({ a: 1, b: 2 })
   })
 
   test('createConfig', () => {
     expect(createConfig(['姓名', 'name'])).toEqual({ label: '姓名', prop: 'name' })
   })
 
+  test('createConfig-函数值会被调用', () => {
+    const config = createConfig([() => '动态名称', 'name'])
+    expect(config).toEqual({ label: '动态名称', prop: 'name' })
+  })
+
   test('createConfigList', () => {
-    expect(createConfigList([['姓名', 'name'], ['年龄', 'age']])).toEqual([
+    expect(
+      createConfigList([
+        ['姓名', 'name'],
+        ['年龄', 'age']
+      ])
+    ).toEqual([
       { label: '姓名', prop: 'name' },
       { label: '年龄', prop: 'age' }
     ])

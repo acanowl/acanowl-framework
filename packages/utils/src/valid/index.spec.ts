@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { getObjectType } from '../../dist'
+import { getObjectType } from '../../src'
 describe('getObjectType', () => {
   test('用例1-对象', () => {
     const value = { a: 1 }
@@ -24,7 +24,7 @@ describe('getObjectType', () => {
   })
 })
 
-import { isPlainObject } from '../../dist'
+import { isPlainObject } from '../../src'
 describe('isPlainObject', () => {
   test('用例1-空对象', () => {
     const value = {}
@@ -38,9 +38,16 @@ describe('isPlainObject', () => {
     const value = [1]
     expect(isPlainObject(value)).toBe(false)
   })
+  test('用例4-类实例不是纯对象', () => {
+    class Foo {}
+    expect(isPlainObject(new Foo())).toBe(false)
+  })
+  test('用例5-无原型对象是纯对象', () => {
+    expect(isPlainObject(Object.create(null))).toBe(true)
+  })
 })
 
-import { isObject } from '../../dist'
+import { isObject } from '../../src'
 describe('isObject', () => {
   test('用例1-空对象', () => {
     const value = {}
@@ -64,7 +71,7 @@ describe('isObject', () => {
   })
 })
 
-import { isArray } from '../../dist'
+import { isArray } from '../../src'
 describe('isArray', () => {
   test('用例1-空数组', () => {
     const value: unknown = []
@@ -78,9 +85,13 @@ describe('isArray', () => {
     const string: string = 'string'
     expect(isArray(string)).toBe(false)
   })
+  test('用例4-伪造toStringTag不是数组', () => {
+    const fake = { [Symbol.toStringTag]: 'Array' }
+    expect(isArray(fake)).toBe(false)
+  })
 })
 
-import { isString } from '../../dist'
+import { isString } from '../../src'
 describe('isString', () => {
   test('用例1-有效字符串', () => {
     const value: string = 'string'
@@ -96,7 +107,7 @@ describe('isString', () => {
   })
 })
 
-import { isValidString } from '../../dist'
+import { isValidString } from '../../src'
 describe('isValidString', () => {
   test('用例1-有效字符串', () => {
     const value = 'string'
@@ -116,7 +127,7 @@ describe('isValidString', () => {
   })
 })
 
-import { isNumber } from '../../dist'
+import { isNumber } from '../../src'
 describe('isNumber', () => {
   test('用例1-有效数字', () => {
     const value: number = 1
@@ -136,7 +147,7 @@ describe('isNumber', () => {
   })
 })
 
-import { isValidNumber } from '../../dist'
+import { isValidNumber } from '../../src'
 describe('isValidNumber', () => {
   test('用例1-有效数字', () => {
     const value: number = 1
@@ -154,9 +165,13 @@ describe('isValidNumber', () => {
     const value: string = 'string'
     expect(isValidNumber(value)).toBe(false)
   })
+  test('用例5-Infinity不是有效数字', () => {
+    expect(isValidNumber(Infinity)).toBe(false)
+    expect(isValidNumber(-Infinity)).toBe(false)
+  })
 })
 
-import { isNonZeroNumber } from '../../dist'
+import { isNonZeroNumber } from '../../src'
 describe('isNonZeroNumber', () => {
   test('用例1-有效数字', () => {
     const value: number = 1
@@ -176,7 +191,7 @@ describe('isNonZeroNumber', () => {
   })
 })
 
-import { isBoolean } from '../../dist'
+import { isBoolean } from '../../src'
 describe('isBoolean', () => {
   test('用例1-布尔值', () => {
     const value = true
@@ -188,7 +203,7 @@ describe('isBoolean', () => {
   })
 })
 
-import { isFunction } from '../../dist'
+import { isFunction } from '../../src'
 describe('isFunction', () => {
   test('用例1-普通函数', () => {
     const value = function () {}
@@ -204,7 +219,7 @@ describe('isFunction', () => {
   })
 })
 
-import { isDate } from '../../dist'
+import { isDate } from '../../src'
 describe('isDate', () => {
   test('用例1-有效时间对象', () => {
     const value = new Date()
@@ -220,7 +235,7 @@ describe('isDate', () => {
   })
 })
 
-import { isValidDate } from '../../dist'
+import { isValidDate } from '../../src'
 describe('isValidDate', () => {
   test('用例1-有效时间对象', () => {
     const value = new Date()
@@ -236,7 +251,7 @@ describe('isValidDate', () => {
   })
 })
 
-import { isRegExp } from '../../dist'
+import { isRegExp } from '../../src'
 describe('isRegExp', () => {
   test('用例1-正则', () => {
     const value = /regExp/
@@ -248,7 +263,7 @@ describe('isRegExp', () => {
   })
 })
 
-import { isDefined } from '../../dist'
+import { isDefined } from '../../src'
 describe('isDefined', () => {
   test('用例1-regExp', () => {
     const value = /regExp/
@@ -268,7 +283,7 @@ describe('isDefined', () => {
   })
 })
 
-import { isNull } from '../../dist'
+import { isNull } from '../../src'
 describe('isNull', () => {
   test('用例1-Null', () => {
     const value = null
@@ -280,7 +295,7 @@ describe('isNull', () => {
   })
 })
 
-import { hasKey } from '../../dist'
+import { hasKey } from '../../src'
 describe('hasKey', () => {
   test('用例1-空对象', () => {
     const value = {}
@@ -296,5 +311,9 @@ describe('hasKey', () => {
     const value = { key: '1' }
     const key = 'page'
     expect(hasKey(value, key)).toBe(false)
+  })
+  test('用例4-null不抛错', () => {
+    expect(hasKey(null, 'key')).toBe(false)
+    expect(hasKey(undefined, 'key')).toBe(false)
   })
 })

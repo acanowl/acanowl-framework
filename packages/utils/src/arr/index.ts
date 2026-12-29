@@ -1,33 +1,31 @@
-import type {
-  ConfigItem,
-  ConfigList,
-  ConfigObject,
-  PlainObject,
-  StrOrNum
-} from '@acanowl/types'
+import type { ConfigItem, ConfigList, ConfigObject, PlainObject } from '@acanowl/types'
 import { isArray, isFunction, isPlainObject } from '../valid'
 
 export type FlatArray<T> = T extends (infer U)[] ? FlatArray<U> : T
+
+export type ReduceFn<T> = (accumulator: T, value: unknown, index: number) => T
 
 /**
  * 数组转换
  * @group Array
  * @param {Array<unknown>} arr 数组
- * @param {Function} fn 转换函数
- * @param {PlainObject | Array<unknown> | StrOrNum} initedValue 默认值
+ * @param {ReduceFn<T>} fn 转换函数
+ * @param {T} initedValue 默认值
  * @returns {T}
  * @example
  * ```更多示例```
  * {@include ../../../../docs/test/utils/arr/reducify.md}
  */
-export const reducify = <T>(arr: Array<unknown>, fn: Function, initedValue: T): T =>
-  arr.reduce((x, y, index) => fn(x, y, index), initedValue) as T
+export const reducify = <T>(arr: Array<unknown>, fn: ReduceFn<T>, initedValue: T): T =>
+  arr.reduce<T>((x, y, index) => fn(x, y, index), initedValue)
+
+export type Reducify2ObjFn = (value: unknown, index: number) => PlainObject
 
 /**
  * 数组转换对象
  * @group Array
  * @param {Array<unknown>} arr 数组
- * @param {Function} fn 转换函数
+ * @param {Reducify2ObjFn} fn 转换函数
  * @param {PlainObject} initedValue 默认值
  * @returns {PlainObject}
  * @example
@@ -36,9 +34,12 @@ export const reducify = <T>(arr: Array<unknown>, fn: Function, initedValue: T): 
  */
 export const reducify2obj = (
   arr: Array<unknown>,
-  fn: Function = (y: Array<unknown>, _: number) => ({ [y[0] as StrOrNum]: y[1] }),
+  fn: Reducify2ObjFn = (y: unknown) => {
+    const pair = y as Array<unknown>
+    return { [String(pair[0])]: pair[1] }
+  },
   initedValue: PlainObject = {}
-) => reducify(arr, (x: typeof initedValue, y: Array<unknown>, index: number) => ({ ...x, ...fn(y, index) }), initedValue)
+): PlainObject => reducify(arr, (x: PlainObject, y: unknown, index: number) => ({ ...x, ...fn(y, index) }), initedValue)
 
 /**
  * 生成配置
@@ -51,26 +52,20 @@ export const reducify2obj = (
  * ```更多示例```
  * {@include ../../../../docs/test/utils/arr/createConfig.md}
  */
-export const createConfig = <T>(item: ConfigItem, keyList: [string, string] = ['label', 'prop'], commonOptions: PlainObject = {}): T => {
-  let extraItem: PlainObject = {}
-
-  if (item.length > keyList.length) {
-    extraItem = item.slice(keyList.length, keyList.length + 1)[0] as PlainObject
-  }
-
-  if (!isPlainObject(extraItem)) {
-    extraItem = {}
-  }
-
+export const createConfig = <T = ConfigObject>(
+  item: ConfigItem,
+  keyList: [string, string] = ['label', 'prop'],
+  commonOptions: PlainObject = {}
+): T => {
+  const extraItem = item[keyList.length]
+  const resolveValue = (value: unknown) => (isFunction(value) ? value() : value)
+  const config: PlainObject = {}
+  keyList.forEach((key, index) => {
+    config[key] = resolveValue(item[index])
+  })
   return {
-    ...reducify2obj(keyList, (key: unknown, index: number) => {
-      if (isFunction(key)) {
-        const mapper = key as (...args: unknown[]) => unknown
-        return { [keyList[index] as StrOrNum]: mapper(item[index]) }
-      }
-      return { [key as StrOrNum]: item[index] }
-    }),
-    ...extraItem,
+    ...config,
+    ...(isPlainObject(extraItem) ? extraItem : {}),
     ...commonOptions
   } as T
 }
@@ -86,23 +81,38 @@ export const createConfig = <T>(item: ConfigItem, keyList: [string, string] = ['
  * ```更多示例```
  * {@include ../../../../docs/test/utils/arr/createConfigList.md}
  */
-export const createConfigList = <T>(
+export const createConfigList = <T = Record<string, unknown>>(
   arr: ConfigList,
   keyList: [string, string] = ['label', 'prop'],
   commonOptions: PlainObject = {}
-): ConfigObject<T>[] => arr.map((item) => createConfig(item, keyList, commonOptions))
+): ConfigObject<T>[] => arr.map((item) => createConfig<ConfigObject<T>>(item, keyList, commonOptions))
 
 /**
- * 类型判断
+ * 数组扁平化（迭代实现，避免深层嵌套导致栈溢出）
  * @group Array
- * @param {unknown} value
- * @returns {string}
+ * @param {Array<unknown>} value 数组
+ * @returns {Array<unknown>}
  * @example
  * ```更多示例```
  * {@include ../../../../docs/test/utils/arr/flattenArray.md}
  */
-export const flattenArray = <T>(value: T[]): FlatArray<T>[] =>
-  value.reduce<FlatArray<T>[]>(
-    (arr, val) => arr.concat(isArray(val) ? (flattenArray(val) as FlatArray<T>[]) : (val as FlatArray<T>)),
-    []
-  )
+export const flattenArray = <T>(value: T[]): FlatArray<T>[] => {
+  const result: FlatArray<T>[] = []
+  const stack: unknown[] = []
+  const pushItems = (arr: unknown[]) => {
+    for (let index = arr.length - 1; index >= 0; index--) {
+      // 跳过稀疏数组空位
+      if (index in arr) stack.push(arr[index])
+    }
+  }
+  pushItems(value)
+  while (stack.length) {
+    const item = stack.pop()
+    if (isArray(item)) {
+      pushItems(item)
+    } else {
+      result.push(item as FlatArray<T>)
+    }
+  }
+  return result
+}

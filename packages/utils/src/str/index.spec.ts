@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { getDecimalLength } from '../../dist'
+import { getDecimalLength } from '../../src'
 describe('getDecimalLength', () => {
   test('用例1-数字', () => {
     const value = 12.334
@@ -30,9 +30,12 @@ describe('getDecimalLength', () => {
     const value = ''
     expect(getDecimalLength(value, 3)).toBe(0)
   })
+  test('用例8-科学计数法', () => {
+    expect(getDecimalLength(1e-7)).toBe(7)
+  })
 })
 
-import { getUrlParams } from '../../dist'
+import { getUrlParams } from '../../src'
 describe('getUrlParams', () => {
   test('用例1-无参数', () => {
     const value = 'https://example.com/'
@@ -48,11 +51,26 @@ describe('getUrlParams', () => {
   })
   test('用例4-异常地址', () => {
     const value = 'https://example.com/#/list?page=1&size=10?sort=id&test&filter='
-    expect(getUrlParams(value)).toEqual({ page: '1', size: '10', sort: 'id', filter: '' })
+    expect(getUrlParams(value)).toEqual({ page: '1', size: '10', sort: 'id', test: '', filter: '' })
+  })
+  test('用例5-非法地址', () => {
+    expect(getUrlParams('http://[bad')).toEqual({})
+  })
+  test('用例6-hash 参数值内的 ? 不被拆分为参数', () => {
+    const value = 'https://example.com/#/list?redirect=http://a.com?x=1'
+    expect(getUrlParams(value)).toEqual({ redirect: 'http://a.com?x=1' })
+  })
+  test('用例7-hash 参数值内含协议地址且带其他参数', () => {
+    const value = 'https://example.com/#/list?page=1&redirect=https://a.com/p?x=1&size=10'
+    expect(getUrlParams(value)).toEqual({ page: '1', redirect: 'https://a.com/p?x=1', size: '10' })
+  })
+  test('用例8-编码后的 %3F 不受影响', () => {
+    const value = 'https://example.com/#/list?redirect=http%3A%2F%2Fa.com%3Fx%3D1'
+    expect(getUrlParams(value)).toEqual({ redirect: 'http://a.com?x=1' })
   })
 })
 
-import { getUrlParamsByKey } from '../../dist'
+import { getUrlParamsByKey } from '../../src'
 describe('getUrlParamsByKey', () => {
   test('用例1-无参数', () => {
     const value = 'https://example.com/'
@@ -72,7 +90,20 @@ describe('getUrlParamsByKey', () => {
   })
 })
 
-import { roundNumber } from '../../dist'
+import { getQueryParamsByKey } from '../../src'
+describe('getQueryParamsByKey', () => {
+  test('用例1-无参数', () => {
+    expect(getQueryParamsByKey('page', 'https://example.com/')).toBe('')
+  })
+  test('用例2-有效key', () => {
+    expect(getQueryParamsByKey('page', 'https://example.com/#/list?page=1&size=10')).toBe('1')
+  })
+  test('用例3-无效key', () => {
+    expect(getQueryParamsByKey('sort', 'https://example.com/list?page=1&size=10')).toBe('')
+  })
+})
+
+import { roundNumber } from '../../src'
 describe('roundNumber', () => {
   test('用例1-无小数位', () => {
     const value: string = '0.495'
@@ -102,9 +133,44 @@ describe('roundNumber', () => {
     const value = null
     expect(roundNumber(value, 3)).toBe('')
   })
+  test('用例8-负数舍入为0不出现-0', () => {
+    expect(roundNumber(-0.4, 0)).toBe('0')
+    expect(roundNumber(-0.004, 2)).toBe('0.00')
+  })
+  test('用例9-科学计数法', () => {
+    expect(roundNumber(1e-7, 2)).toBe('0.00')
+    expect(roundNumber(1e21, 0)).toBe('1' + '0'.repeat(21))
+  })
+  test('用例10-非有限数字与非数字字符串', () => {
+    expect(roundNumber(Infinity, 2)).toBe('')
+    expect(roundNumber('abc', 2)).toBe('')
+  })
+  test('用例11-非法limit', () => {
+    expect(roundNumber(123.456, -1)).toBe('')
+    expect(roundNumber(123.456, 1.5)).toBe('')
+  })
+  test('用例12-进位到整数', () => {
+    expect(roundNumber('0.995', 2)).toBe('1.00')
+  })
+  test('用例13-极大指数不抛 RangeError', () => {
+    expect(() => roundNumber('1e999999999', 2)).not.toThrow()
+    expect(roundNumber('1e999999999', 2)).toBe('')
+    expect(roundNumber('1e-999999999', 2)).toBe('')
+    expect(roundNumber('1e-1001', 2)).toBe('')
+  })
+  test('用例14-极大 limit 视为非法', () => {
+    expect(() => roundNumber('1.23', 1e9)).not.toThrow()
+    expect(roundNumber('1.23', 1e9)).toBe('')
+    expect(roundNumber('1.23', 1001)).toBe('')
+    expect(roundNumber('1.23', 1000).length).toBe(1002)
+  })
+  test('用例15-指数在允许范围内仍可展开', () => {
+    expect(roundNumber('1e-7', 8)).toBe('0.00000010')
+    expect(roundNumber('1e3', 0)).toBe('1000')
+  })
 })
 
-import { currency } from '../../dist'
+import { currency } from '../../src'
 describe('currency', () => {
   test('用例1-无小数位', () => {
     const value: string = '10000.495'
@@ -117,5 +183,15 @@ describe('currency', () => {
   test('用例3-负数、小数位长度为2', () => {
     const value: number = -10203040.495
     expect(currency(value, 2)).toBe('-10,203,040.50')
+  })
+  test('用例4-负数舍入为0', () => {
+    expect(currency(-0.4, 0)).toBe('0')
+  })
+  test('用例5-非法字符串与Infinity', () => {
+    expect(currency('1,000')).toBe('')
+    expect(currency(Infinity)).toBe('')
+  })
+  test('用例6-默认值', () => {
+    expect(currency(null, 2, '--')).toBe('--')
   })
 })
