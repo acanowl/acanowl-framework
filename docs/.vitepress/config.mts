@@ -1,24 +1,16 @@
 import { defineConfig } from 'vitepress'
-import navigation from '../navigation.json'
+import navigation from './navigation.json'
 
-const reg = /docs\/|\/src/g
+const reg = /^api\/|\/src$/g
 
 const formatSlideTab = (data: object) => {
-  const slideTabMap = Object.keys(data)
-  return slideTabMap.map((item) => ({ text: item.replace(reg, ''), link: `${item}/README.md` }))
-}
-const formatLogSlideTab = (data: object) => {
-  const slideTabMap = Object.keys(data)
-  return slideTabMap.map((item) => {
-    const modulesName = item.replace(reg, '')
-    return { text: modulesName, link: `log/${modulesName}/CHANGELOG.md` }
-  })
+  return Object.keys(data).map((item) => ({ text: item.replace(reg, ''), link: `${item}/README.md` }))
 }
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: '@acanowl废品站',
-  description: '徐仔的破烂回收站',
+  title: '@acanowl',
+  description: 'CAN, one framework for development',
   base: '/',
   appearance: 'dark',
   markdown: {
@@ -30,12 +22,11 @@ export default defineConfig({
       lang: 'zh',
       dir: '/',
       title: '@acanowl',
-      description: '徐仔的破烂回收站'
+      description: 'acanowl-framework 文档站'
     }
   },
   lastUpdated: true,
   themeConfig: {
-    // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: 'Home', link: '/' },
       {
@@ -43,8 +34,8 @@ export default defineConfig({
         items: formatSlideTab(navigation)
       },
       {
-        text: '@acanowl 更新日志',
-        items: formatLogSlideTab(navigation)
+        text: 'GitHub',
+        link: 'https://github.com/acanowl/acanowl-framework'
       }
     ],
     sidebar: navigation,
@@ -58,19 +49,19 @@ export default defineConfig({
         _render(src, env, md) {
           const html = md.render(src, env)
           if (env.frontmatter?.search === false) return ''
-          if (env.relativePath.startsWith('docs/modules')) return ''
+          if (env.relativePath.startsWith('api/modules')) return ''
           return html
         },
         locales: {
           root: {
             translations: {
               button: {
-                buttonText: '翻翻垃圾',
-                buttonAriaLabel: '翻翻垃圾'
+                buttonText: '搜索文档',
+                buttonAriaLabel: '搜索文档'
               },
               modal: {
-                noResultsText: '没有找到能用的东西',
-                resetButtonTitle: '换个垃圾桶找找',
+                noResultsText: '没有找到相关内容',
+                resetButtonTitle: '清除搜索',
                 footer: {
                   selectText: '选择',
                   navigateText: '切换'
@@ -81,7 +72,7 @@ export default defineConfig({
         }
       }
     },
-    socialLinks: [{ icon: 'github', link: 'https://github.com/acanowl/acanowl-framework/tree/master/packages/utils' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/acanowl/acanowl-framework' }],
     footer: {
       message: 'Released under the MIT License.',
       copyright: 'Copyright © 2025-present Hsu'

@@ -73,9 +73,6 @@ const cloneValue = (value: unknown, seen: WeakMap<object, unknown>): unknown => 
  * @group Object
  * @param {T} obj 要克隆的对象
  * @returns {T} 克隆后的对象
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/object/deepClone.md}
  */
 export const deepClone = <T>(obj: T): T => cloneValue(obj, new WeakMap()) as T
 
@@ -128,9 +125,6 @@ const mergeValue = (
  * @param {U} source 源对象
  * @param {Customizer} customizer 数组合并自定义函数
  * @returns {T & U} 合并后的对象
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/object/deepMerge.md}
  */
 export const deepMerge = <T, U>(target: T, source: U, customizer?: Customizer): T & U =>
   mergeValue(target, source, customizer, new WeakMap()) as T & U

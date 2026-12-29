@@ -132,4 +132,11 @@ dist
 #
 **/cache
 
-.turbo
+# docs generated
+docs/api
+docs/test
+docs/log
+docs/navigation.json
+docs/.vitepress/cache
+docs/.vitepress/dist
+docs/.vitepress/navigation.json

@@ -1,11 +1,9 @@
 import { cac } from 'cac'
 
 import { name, version } from '../../package.json'
+import { checkNpmVersions, customInstruction, execInstruction } from '@/commands'
 
-import { checkNpmVersions, customInstruction, defaultAction } from '@/lib'
-
-const [CLI_NAME, CLI_VERSIONS] = [name, version]
-const cli = cac(CLI_NAME)
+const cli = cac(name)
 
 cli
   .command('version [...nodeName]', '检查依赖版本')
@@ -22,6 +20,6 @@ cli
   .option('-l, --list', '查看全部指令')
   .action(customInstruction)
 
-cli.command('[instruction]', '执行指令').action(defaultAction)
+cli.command('[instruction]', '执行指令').action(execInstruction)
 
-cli.version(CLI_VERSIONS).help().parse()
+cli.version(version).help().parse()

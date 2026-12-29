@@ -39,9 +39,6 @@ const formatDateToken = (date: Date, char: string, length: number): string => {
  * - `S`：单个 `S` 输出原始毫秒数，`SS` 取 3 位毫秒串前 2 位，`SSS` 输出完整 3 位毫秒
  * - 含 token 字符的字面量需用 `[]` 包裹转义，如 `[AM]`、`[year]`
  * @returns {string}
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/date/dateFormat.md}
  */
 export const dateFormat = (date: Date, fmt: string = 'yyyy-MM-dd'): string => {
   // 非有效时间对象 返回''
@@ -79,9 +76,6 @@ export const dateFormat = (date: Date, fmt: string = 'yyyy-MM-dd'): string => {
  * @group Date
  * @param {string} date
  * @returns 'yyyy/MM/dd'
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/date/formatDateSeparator.md}
  */
 export const formatDateSeparator = (date: string) => date.replace(/-/g, '/')
 
@@ -90,9 +84,6 @@ export const formatDateSeparator = (date: string) => date.replace(/-/g, '/')
  * @group Date
  * @param {string} dateString
  * @returns {Date | null}
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/date/parseDateStringWithTime.md}
  */
 export const parseDateStringWithTime = (dateString: string = ''): Date | null => {
   const dateRegex = /(\d{4})(\d{2})(\d{2})(?:(\d{2})(\d{2})(\d{2}))?/
@@ -137,6 +128,7 @@ const normalizeSeparatedDate = (value: string): string | null => {
 
 /**
  * 判断是否是时间戳（10 位秒级或 13 位毫秒级）
+ * @group Date
  * @param {unknown} value 时间戳
  * @returns {boolean}
  */
@@ -154,9 +146,6 @@ export type UniversalTimeType = Date | number | string | null
  * @param {string} fmt 时间字符串格式
  * @param {string} placeholder 占位符
  * @returns {string}
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/date/formatDate.md}
  */
 export const formatDate = (value: UniversalTimeType, fmt: string = 'yyyy-MM-dd', placeholder: string = ''): string => {
   if (value === null || value === undefined || value === '') return placeholder

@@ -70,9 +70,6 @@ const incrementDigits = (digits: string): string => {
  * @param {unknown} str 任意值
  * @param {number} n 小数位长度
  * @returns {number}
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/str/getDecimalLength.md}
  */
 export const getDecimalLength = (str: unknown, n?: number): number => {
   const parts = parseNumberParts(str)
@@ -97,7 +94,7 @@ const normalizeHashQuery = (raw: string): string => {
 
 /**
  * 获取当前页面 URL 的查询参数并返回一个对象。
- *
+ * @group String
  * @param {string} [url] 可选地址；不传时默认读取当前页面 URL
  * @returns {PlainObject} 查询参数对象，键为参数名，值为参数值
  */
@@ -135,8 +132,9 @@ export const getQueryParams = (url?: string): PlainObject => {
 }
 
 /**
- * 获取当前页面 URL 中指定Key的值
- * @param {string} key 指定Key
+ * 获取当前页面 URL 中指定 Key 的值
+ * @group String
+ * @param {string} key 指定 Key
  * @param {string} [url] 可选地址；不传时默认读取当前页面 URL
  * @returns {string} 查询参数值
  */
@@ -146,35 +144,36 @@ export const getQueryParamsByKey = (key: string, url?: string): string => {
 }
 
 /**
+ * 获取 URL 查询参数（已废弃别名，等价于 getQueryParams）
+ * @group String
  * @deprecated 请使用 getQueryParams
+ * @param {string} [url] 可选地址；不传时默认读取当前页面 URL
+ * @returns {PlainObject} 查询参数对象
  */
 export const getUrlParams = (url?: string): PlainObject => getQueryParams(url)
 
 /**
+ * 获取 URL 中指定 Key 的值（已废弃别名，等价于 getQueryParamsByKey）
+ * @group String
  * @deprecated 请使用 getQueryParamsByKey
  * @param {string} url 地址
  * @param {string} key 参数
- * @returns {string}
+ * @returns {string} 查询参数值
  */
 export const getUrlParamsByKey = (url: string, key: string): string => getQueryParamsByKey(key, url)
 
 /**
  * 四舍五入
  * 超出可处理范围（科学计数法指数绝对值 > 1000、小数位长度 > 1000）按非法输入返回 ''
+ * @group String
  * @param {unknown} value 需四舍五入的数值
  * @param {number | undefined} limit 小数位长度
  * @returns {string} 四舍五入后的结果
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/str/roundNumber.md}
  */
 export const roundNumber = (value: unknown, limit?: number): string => {
   const parts = parseNumberParts(value)
   if (!parts) return ''
-  if (
-    isDefined(limit) &&
-    (!isValidNumber(limit) || !Number.isInteger(limit) || limit < 0 || limit > MAX_DECIMAL_LIMIT)
-  )
+  if (isDefined(limit) && (!isValidNumber(limit) || !Number.isInteger(limit) || limit < 0 || limit > MAX_DECIMAL_LIMIT))
     return ''
 
   const decimalLimit = isDefined(limit) ? limit : parts.decimalPart.length
@@ -205,13 +204,11 @@ export const roundNumber = (value: unknown, limit?: number): string => {
 
 /**
  * 金额格式化
+ * @group String
  * @param {unknown} value 需金额格式化的数值
  * @param {number | undefined} limit 小数位长度
  * @param {string} defaultValue 无效值的默认返回
  * @returns {string} 金额格式化后的结果
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/str/currency.md}
  */
 export const currency = (value: unknown, limit?: number, defaultValue: string = ''): string => {
   const rounded = roundNumber(value, limit)

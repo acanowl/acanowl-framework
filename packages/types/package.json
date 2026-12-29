@@ -1,23 +1,28 @@
 {
   "name": "@acanowl/types",
   "version": "1.2.1",
-  "description": "CAN types with typescript",
+  "description": "CAN generic TypeScript types",
   "type": "module",
-  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "scripts": {
-    "build": "tsup",
-    "release": "pnpm publish --no-git-checks --report-summary --force",
-    "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build"
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"
   ],
-  "keywords": [],
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm build"
+  },
+  "keywords": [
+    "typescript",
+    "types"
+  ],
   "author": "Eddy Hsu",
-  "license": "MIT",
-  "dependencies": {
-    "utility-types": "^3.11.0"
-  }
+  "license": "MIT"
 }

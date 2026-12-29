@@ -1,15 +1,19 @@
 {
   "name": "@acanowl/docs",
   "version": "1.2.1",
-  "description": "",
+  "private": true,
+  "description": "acanowl-framework documentation site",
   "scripts": {
-    "docs:dev": "concurrently \"typedoc --watch\" \"vitepress dev\"",
-    "docs:build": "vitepress build && sh deploy.sh"
+    "docs:gen": "typedoc",
+    "docs:dev": "pnpm docs:gen && concurrently \"typedoc --watch\" \"vitepress dev\"",
+    "docs:build": "pnpm docs:gen && vitepress build",
+    "docs:preview": "vitepress preview"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "dependencies": {
+  "devDependencies": {
+    "@babel/parser": "^7.26.3",
     "concurrently": "^9.1.2",
     "typedoc": "^0.27.6",
     "typedoc-plugin-markdown": "^4.4.1",

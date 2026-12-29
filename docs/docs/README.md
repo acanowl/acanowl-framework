@@ -1,5 +1,0 @@
-**can-framework**
-
-***
-
-# acanowl-framework

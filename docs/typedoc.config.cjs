@@ -2,8 +2,9 @@
 
 module.exports = {
   entryPoints: ['../packages/utils/src/index.ts', '../packages/types/src/index.ts'],
-  plugin: ['typedoc-plugin-markdown', './typedoc-to-vitepress.mjs'],
-  out: 'docs',
+  plugin: ['typedoc-plugin-markdown', './typedoc-plugin.mjs'],
+  out: 'api',
+  tsconfig: './tsconfig.json',
   navigation: {
     includeCategories: true,
     includeGroups: true,

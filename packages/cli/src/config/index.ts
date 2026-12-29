@@ -1,3 +1,3 @@
-export const CLI_KEY: string = 'c'
+export const CLI_KEY = 'c'
 
-export const CACHE_INSTRUCT_KEY: string = 'instruction'
+export const CACHE_INSTRUCT_KEY = 'instruction'

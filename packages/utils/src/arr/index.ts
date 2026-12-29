@@ -1,5 +1,8 @@
-import type { ConfigItem, ConfigList, ConfigObject, PlainObject } from '@acanowl/types'
+import type { PlainObject } from '@acanowl/types'
 import { isArray, isFunction, isPlainObject } from '../valid'
+import type { ConfigItem, ConfigList, ConfigObject } from './types'
+
+export type { ConfigItem, ConfigLabel, ConfigList, ConfigObject } from './types'
 
 export type FlatArray<T> = T extends (infer U)[] ? FlatArray<U> : T
 
@@ -12,9 +15,6 @@ export type ReduceFn<T> = (accumulator: T, value: unknown, index: number) => T
  * @param {ReduceFn<T>} fn 转换函数
  * @param {T} initedValue 默认值
  * @returns {T}
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/arr/reducify.md}
  */
 export const reducify = <T>(arr: Array<unknown>, fn: ReduceFn<T>, initedValue: T): T =>
   arr.reduce<T>((x, y, index) => fn(x, y, index), initedValue)
@@ -28,9 +28,6 @@ export type Reducify2ObjFn = (value: unknown, index: number) => PlainObject
  * @param {Reducify2ObjFn} fn 转换函数
  * @param {PlainObject} initedValue 默认值
  * @returns {PlainObject}
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/arr/reducify2obj.md}
  */
 export const reducify2obj = (
   arr: Array<unknown>,
@@ -43,13 +40,10 @@ export const reducify2obj = (
 
 /**
  * 生成配置（输出字段固定为 label / prop）
- * @group ArrayConfig
- * @param {ConfigItem} item 配置（[label, prop, 单列自定义配置?]，label 为函数时取调用结果）
+ * @group Array
+ * @param {ConfigItem} item 配置项 [label, prop, 单列自定义配置?]，label 为函数时取调用结果
  * @param {PlainObject} commonOptions 通用配置（作为默认值，会被元组字段与单列自定义配置覆盖）
- * @returns {T}
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/arr/createConfig.md}
+ * @returns {T} 配置对象
  */
 export const createConfig = <T = ConfigObject>(item: ConfigItem, commonOptions: PlainObject = {}): T => {
   const [label, prop, extraItem] = item
@@ -68,13 +62,10 @@ export const createConfig = <T = ConfigObject>(item: ConfigItem, commonOptions: 
 
 /**
  * 生成列表配置（输出字段固定为 label / prop）
- * @group ArrayConfig
+ * @group Array
  * @param {ConfigList} arr 配置列表
  * @param {PlainObject} commonOptions 通用配置（作为默认值，会被元组字段与单列自定义配置覆盖）
  * @returns {ConfigObject<T>[]}
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/arr/createConfigList.md}
  */
 export const createConfigList = <T = Record<string, unknown>>(
   arr: ConfigList,
@@ -86,9 +77,6 @@ export const createConfigList = <T = Record<string, unknown>>(
  * @group Array
  * @param {Array<unknown>} value 数组
  * @returns {Array<unknown>}
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/arr/flattenArray.md}
  */
 export const flattenArray = <T>(value: T[]): FlatArray<T>[] => {
   const result: FlatArray<T>[] = []

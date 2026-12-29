@@ -1,154 +1,63 @@
-# Library Complete Template
+# @acanowl/utils
 
-This is a JavaScript library project development template with complete infrastructure and developed using TypeScript to help you quickly build a JavaScript utility library that automatically generates documentation.
+acanowl-framework 的通用工具函数库，TypeScript 编写、零运行时依赖、同时输出 ESM / CJS / d.ts。
 
-English | [简体中文](https://github.com/acanowl/acanowl-framework/blob/master/packages/utils/README.md)
-
-## Features
-
-- Out-of-the-box, with complete infrastructure, no complex configuration required
-- Developed using TypeScript because we all love types
-- Extremely fast, built using [vite](https://vitejs.dev/), enjoy the lightning-fast experience brought by Vite
-- Comments as documentation, automatically output markdown documents using [typedoc](https://typedoc.org/) and [typedoc-plugin-markdown](https://typedoc-plugin-markdown.org/), driven by [vitepress](https://vitepress.dev/)
-- Unit testing with [vitest](https://vitest.dev/) for a more user-friendly testing experience, supporting UI mode
-
-## Example
-
-Here are projects currently using this template:
-
-- [tianjie](https://github.com/hacxy/tianjie) Documentation: <https://tianjie.hacxy.cn>
-
-## Using the Template
-
-### Create the Template Locally
-
-You can quickly create the project locally using [create-ts-frame](https://github.com/hacxy/create-ts-frame)
-
-When executing the creation command, you can specify the project name and template name through options.
+## 安装
 
 ```sh
-# npm 7+, requires additional double dashes:
-npm create ts-frame@latest my-utils -- --template library-complete
-
-# yarn:
-yarn create ts-frame my-utils --template library-complete
-
-# pnpm:
-pnpm create ts-frame my-utils --template library-complete
-
-# Bun:
-bun create ts-frame my-utils --template library-complete
+pnpm add @acanowl/utils
 ```
 
-### Install Dependencies
+## 模块
+
+| 模块     | 说明                                                                                                                                                      |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `arr`    | `reducify`、`reducify2obj`、`createConfig`、`createConfigList`、`flattenArray`，以及配置类型 `ConfigItem` / `ConfigList` / `ConfigObject` / `ConfigLabel` |
+| `date`   | `dateFormat`、`formatDate`、`formatDateSeparator`、`parseDateStringWithTime`、`isTimestamp`                                                               |
+| `object` | `deepClone`、`deepMerge`                                                                                                                                  |
+| `str`    | `getQueryParams`、`getQueryParamsByKey`、`roundNumber`、`currency`、`getDecimalLength`（`getUrlParams` / `getUrlParamsByKey` 为已废弃别名）               |
+| `valid`  | `getObjectType` 及一组 `is*` / `isValid*` 类型守卫                                                                                                        |
+| `error`  | `errorCatch` 错误信息提取                                                                                                                                 |
+
+## 使用示例
+
+```ts
+import { createConfigList, currency, dateFormat, deepMerge, isValidNumber } from '@acanowl/utils'
+
+createConfigList(
+  [
+    ['股东代码', 'stockAccount', { classify: 'text-gold' }],
+    ['行权代码', 'stockCode']
+  ],
+  { classify: 'text-title' } // commonOptions：通用默认值，可被单列第三项覆盖
+)
+
+dateFormat(new Date(), 'yyyy-MM-dd HH:mm:ss')
+currency(-10203040.495, 2) // '-10,203,040.50'
+deepMerge({ a: 0 }, { a: { x: 1 } }) // { a: { x: 1 } }，不与 source 共享引用
+isValidNumber(Infinity) // false
+```
+
+### `createConfig` / `createConfigList` 合并优先级
+
+`commonOptions`（默认值） < 元组生成的 `label` / `prop` < 单列自定义配置（item 第三项）。
+
+## 文档示例自动注入
+
+源码 JSDoc 中不再手写 `@include ../../../../docs/test/...`。`docs/typedoc-plugin.mjs` 在生成文档时会解析本包的 `*.spec.ts`，
+把 `describe('函数名', ...)` 下的用例代码与预期结果自动注入到同名导出函数的文档页末尾。
+
+新增示例时只需：
+
+1. 在对应模块的 `*.spec.ts` 中写 `describe('导出的函数名', ...)`；
+2. 用例写在 `test(...)` 内；
+3. 运行 `pnpm docs:build` 即可在文档中看到示例。
+
+## 开发命令
 
 ```sh
-cd my-utils
-npm install
+pnpm --filter @acanowl/utils build
+pnpm --filter @acanowl/utils dev
+pnpm --filter @acanowl/utils typecheck
+pnpm test
 ```
-
-### Development
-
-- Development mode:
-
-This will start watching for TS files to bundle into the `dist` directory.
-
-```sh
-npm run dev
-```
-
-- Build production code
-
-```sh
-npm run build
-```
-
-- Run unit tests
-
-```sh
-npm run test
-```
-
-- Run unit tests with visual interface
-
-```sh
-npm run test:ui
-```
-
-- Run web demo in browser environment
-
-```sh
-npm run demo:web
-```
-
-- Run node demo in node environment
-
-```sh
-npm run demo:node
-```
-
-- Develop documentation
-
-```sh
-npm run docs:dev
-```
-
-- Package documentation
-
-```sh
-npm run docs:build
-```
-
-### Release
-
-When executing release command, it will be published using [release-it](https://github.com/release-it/release-it) tool
-
-```sh
-npm run release
-```
-
-## How to generate documents
-
-When executing `npm run docs:dev`, typedoc will start in watch mode, and generate markdown documents for all exported methods to the `docs/src` directory. At the same time, vitepress development mode will be launched, and you can preview your document.
-
-Additional documentation content can also be supplemented in method comments, but it is important to note that the comment content should be written according to the [typedoc](https://typedoc.org/guides/overview/) specifications. Here is an example:
-
-````ts
-/**
- * @name This is a method that says hello.
- * @group Utility functions.
- * @param name Name.
- * @returns
- * @example
- * ```ts
- * console.log(sayHello('hacxy')); // Hello, hacxy!
- * ```
- */
-export const sayHello = (name: string): string => {
-  return `Hello, ${name}!`
-}
-````
-
-In this example, we enrich the method in the document's title, grouping, parameter description, and code examples. If you have written JSDoc comments before, this should not be unfamiliar to you. However, if you are new to it, please refer to [TypeDoc](https://typedoc.org/guides/overview/) for learning how to write.
-
-Additionally, in comments we can also use Markdown syntax. When using Markdown syntax, the content will be rendered directly into the document.
-
-The tags used in the above example:
-
-- @name: Method name
-
-- @group: Group that the method belongs to; this property will additionally affect the side navigation bar of the document
-
-- @param: Parameter description
-
-- @returns: Return value description
-
-- @example: Code example
-
-You should not modify any files under `docs/src` directory because these files are generated by TypeDoc. They will eventually be driven by VitePress.
-
-## Development Specification
-
-All modules should be uniformly exported in `src/index.ts`, so that Vite can find this entry point to build correct JS code for you and TypeDoc also generates documentation for modules through this entry point.
-
-If you are still unclear about this, you can check out a project currently using this template at <https://github.com/hacxy/tianjie/blob/main/src/index.ts>

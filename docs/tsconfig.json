@@ -1,33 +1,14 @@
 {
+  "extends": "../tsconfig.base.json",
   "compilerOptions": {
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "declarationDir": "dist/types",
-    "sourceMap": true,
-    "outDir": "dist",
-    "rootDir": "../",
-
     "target": "ES2020",
-    "useDefineForClassFields": true,
-    "module": "ESNext",
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
-    "skipLibCheck": true,
-
-    /* Bundler mode */
-    "declaration": true,
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "noEmit": true,
-    /* Linting */
-    "strict": true
-    // "noImplicitAny": false,
-    // "noUnusedLocals": true,
-    // "noUnusedParameters": true,
-    // "noFallthroughCasesInSwitch": true
+    "baseUrl": ".",
+    "paths": {
+      "@acanowl/types": ["../packages/types/src/index.ts"],
+      "@acanowl/utils": ["../packages/utils/src/index.ts"]
+    }
   },
-
   "include": ["../packages/utils/src/index.ts", "../packages/types/src/index.ts"],
-  "exclude": ["node_modules", "dist"]
+  "exclude": ["node_modules", "dist", "api"]
 }

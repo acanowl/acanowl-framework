@@ -1,6 +1,15 @@
 import { describe, expect, test } from 'vitest'
 
-import { getDecimalLength } from '../../src'
+import {
+  currency,
+  getDecimalLength,
+  getQueryParams,
+  getQueryParamsByKey,
+  getUrlParams,
+  getUrlParamsByKey,
+  roundNumber
+} from '../../src'
+
 describe('getDecimalLength', () => {
   test('用例1-数字', () => {
     const value = 12.334
@@ -35,42 +44,60 @@ describe('getDecimalLength', () => {
   })
 })
 
-import { getUrlParams } from '../../src'
-describe('getUrlParams', () => {
+describe('getQueryParams', () => {
   test('用例1-无参数', () => {
     const value = 'https://example.com/'
-    expect(getUrlParams(value)).toEqual({})
+    expect(getQueryParams(value)).toEqual({})
   })
   test('用例2-hash模式', () => {
     const value = 'https://example.com/#/list?page=1&size=10'
-    expect(getUrlParams(value)).toEqual({ page: '1', size: '10' })
+    expect(getQueryParams(value)).toEqual({ page: '1', size: '10' })
   })
   test('用例3-history模式', () => {
     const value = 'https://example.com/list?page=1&size=10'
-    expect(getUrlParams(value)).toEqual({ page: '1', size: '10' })
+    expect(getQueryParams(value)).toEqual({ page: '1', size: '10' })
   })
   test('用例4-异常地址', () => {
     const value = 'https://example.com/#/list?page=1&size=10?sort=id&test&filter='
-    expect(getUrlParams(value)).toEqual({ page: '1', size: '10', sort: 'id', test: '', filter: '' })
+    expect(getQueryParams(value)).toEqual({ page: '1', size: '10', sort: 'id', test: '', filter: '' })
   })
   test('用例5-非法地址', () => {
-    expect(getUrlParams('http://[bad')).toEqual({})
+    expect(getQueryParams('http://[bad')).toEqual({})
   })
   test('用例6-hash 参数值内的 ? 不被拆分为参数', () => {
     const value = 'https://example.com/#/list?redirect=http://a.com?x=1'
-    expect(getUrlParams(value)).toEqual({ redirect: 'http://a.com?x=1' })
+    expect(getQueryParams(value)).toEqual({ redirect: 'http://a.com?x=1' })
   })
   test('用例7-hash 参数值内含协议地址且带其他参数', () => {
     const value = 'https://example.com/#/list?page=1&redirect=https://a.com/p?x=1&size=10'
-    expect(getUrlParams(value)).toEqual({ page: '1', redirect: 'https://a.com/p?x=1', size: '10' })
+    expect(getQueryParams(value)).toEqual({ page: '1', redirect: 'https://a.com/p?x=1', size: '10' })
   })
   test('用例8-编码后的 %3F 不受影响', () => {
     const value = 'https://example.com/#/list?redirect=http%3A%2F%2Fa.com%3Fx%3D1'
-    expect(getUrlParams(value)).toEqual({ redirect: 'http://a.com?x=1' })
+    expect(getQueryParams(value)).toEqual({ redirect: 'http://a.com?x=1' })
   })
 })
 
-import { getUrlParamsByKey } from '../../src'
+describe('getQueryParamsByKey', () => {
+  test('用例1-无参数', () => {
+    expect(getQueryParamsByKey('page', 'https://example.com/')).toBe('')
+  })
+  test('用例2-有效key', () => {
+    expect(getQueryParamsByKey('page', 'https://example.com/#/list?page=1&size=10')).toBe('1')
+  })
+  test('用例3-无效key', () => {
+    expect(getQueryParamsByKey('sort', 'https://example.com/list?page=1&size=10')).toBe('')
+  })
+})
+
+describe('getUrlParams', () => {
+  test('废弃别名等价于 getQueryParams', () => {
+    const value = 'https://example.com/list?page=1&size=10'
+    expect(getUrlParams(value)).toEqual(getQueryParams(value))
+    expect(getUrlParams(value)).toEqual({ page: '1', size: '10' })
+  })
+})
+
 describe('getUrlParamsByKey', () => {
   test('用例1-无参数', () => {
     const value = 'https://example.com/'
@@ -90,20 +117,6 @@ describe('getUrlParamsByKey', () => {
   })
 })
 
-import { getQueryParamsByKey } from '../../src'
-describe('getQueryParamsByKey', () => {
-  test('用例1-无参数', () => {
-    expect(getQueryParamsByKey('page', 'https://example.com/')).toBe('')
-  })
-  test('用例2-有效key', () => {
-    expect(getQueryParamsByKey('page', 'https://example.com/#/list?page=1&size=10')).toBe('1')
-  })
-  test('用例3-无效key', () => {
-    expect(getQueryParamsByKey('sort', 'https://example.com/list?page=1&size=10')).toBe('')
-  })
-})
-
-import { roundNumber } from '../../src'
 describe('roundNumber', () => {
   test('用例1-无小数位', () => {
     const value: string = '0.495'
@@ -170,7 +183,6 @@ describe('roundNumber', () => {
   })
 })
 
-import { currency } from '../../src'
 describe('currency', () => {
   test('用例1-无小数位', () => {
     const value: string = '10000.495'

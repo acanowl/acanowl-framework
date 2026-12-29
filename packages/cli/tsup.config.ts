@@ -6,10 +6,5 @@ export default defineConfig({
   target: 'node18',
   platform: 'node',
   bundle: true,
-  clean: true,
-  minify: true,
-  dts: true,
-  keepNames: true
-  // watch: true,
-  // treeshake: true,
+  clean: true
 })

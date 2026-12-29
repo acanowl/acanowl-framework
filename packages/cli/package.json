@@ -1,30 +1,25 @@
 {
   "name": "@acanowl/cli",
   "version": "1.0.7",
-  "description": "CAN Development Cli with typescript",
+  "description": "CAN Development CLI with TypeScript",
   "type": "module",
   "bin": {
-    "c": "dist/index.js"
+    "c": "./dist/index.js"
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "tsup --watch --sourcemap",
     "build": "tsup",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "pnpm build"
   },
-  "files": [
-    "dist",
-    "src"
-  ],
   "keywords": [
     "cli"
   ],
   "author": "Eddy Hsu",
   "license": "MIT",
-  "devDependencies": {
-    "@types/cli-table": "^0.3.4",
-    "@types/prompts": "^2.4.9"
-  },
   "dependencies": {
     "@acanowl/types": "workspace:^",
     "@acanowl/utils": "workspace:^",
@@ -32,5 +27,9 @@
     "cli-table": "^0.3.11",
     "picocolors": "^1.1.1",
     "prompts": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/cli-table": "^0.3.4",
+    "@types/prompts": "^2.4.9"
   }
 }

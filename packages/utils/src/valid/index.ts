@@ -5,9 +5,6 @@ import type { PlainObject } from '@acanowl/types'
  * @group Valid
  * @param {unknown} value
  * @returns {string}
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/getObjectType.md}
  */
 export const getObjectType = (value: unknown): string =>
   Object.prototype.toString.call(value).slice(1, -1).split(' ')[1]
@@ -17,9 +14,6 @@ export const getObjectType = (value: unknown): string =>
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isPlainObject.md}
  */
 export const isPlainObject = (value: unknown): value is PlainObject => {
   if (getObjectType(value) !== 'Object') return false
@@ -33,9 +27,6 @@ export const isPlainObject = (value: unknown): value is PlainObject => {
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isArray.md}
  */
 export const isArray = (value: unknown): value is Array<unknown> => Array.isArray(value)
 
@@ -44,9 +35,6 @@ export const isArray = (value: unknown): value is Array<unknown> => Array.isArra
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isObject.md}
  */
 export const isObject = (value: unknown): value is PlainObject | Array<unknown> =>
   isPlainObject(value) || isArray(value)
@@ -56,9 +44,6 @@ export const isObject = (value: unknown): value is PlainObject | Array<unknown> 
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isString.md}
  */
 export const isString = (value: unknown): value is string => getObjectType(value) === 'String'
 
@@ -67,9 +52,6 @@ export const isString = (value: unknown): value is string => getObjectType(value
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isValidString.md}
  */
 export const isValidString = (value: unknown): value is string => isString(value) && value.trim() !== ''
 
@@ -78,9 +60,6 @@ export const isValidString = (value: unknown): value is string => isString(value
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isNumber.md}
  */
 export const isNumber = (value: unknown): value is number => getObjectType(value) === 'Number'
 
@@ -89,9 +68,6 @@ export const isNumber = (value: unknown): value is number => getObjectType(value
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isValidNumber.md}
  */
 export const isValidNumber = (value: unknown): value is number => isNumber(value) && Number.isFinite(value)
 
@@ -100,9 +76,6 @@ export const isValidNumber = (value: unknown): value is number => isNumber(value
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isNonZeroNumber.md}
  */
 export const isNonZeroNumber = (value: unknown): value is number => isValidNumber(value) && value !== 0
 
@@ -111,9 +84,6 @@ export const isNonZeroNumber = (value: unknown): value is number => isValidNumbe
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isBoolean.md}
  */
 export const isBoolean = (value: unknown): value is boolean => getObjectType(value) === 'Boolean'
 
@@ -122,9 +92,6 @@ export const isBoolean = (value: unknown): value is boolean => getObjectType(val
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isFunction.md}
  */
 export const isFunction = (value: unknown): value is (...args: unknown[]) => unknown => typeof value === 'function'
 
@@ -133,9 +100,6 @@ export const isFunction = (value: unknown): value is (...args: unknown[]) => unk
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isDate.md}
  */
 export const isDate = (value: unknown): value is Date => getObjectType(value) === 'Date'
 
@@ -144,9 +108,6 @@ export const isDate = (value: unknown): value is Date => getObjectType(value) ==
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isValidDate.md}
  */
 export const isValidDate = (value: unknown): value is Date => isDate(value) && !isNaN(value.getTime())
 
@@ -155,9 +116,6 @@ export const isValidDate = (value: unknown): value is Date => isDate(value) && !
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isRegExp.md}
  */
 export const isRegExp = (value: unknown): value is RegExp => getObjectType(value) === 'RegExp'
 
@@ -166,9 +124,6 @@ export const isRegExp = (value: unknown): value is RegExp => getObjectType(value
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isDefined.md}
  */
 export const isDefined = <T>(value: T | undefined | null): value is T => value !== null && value !== undefined
 
@@ -177,9 +132,6 @@ export const isDefined = <T>(value: T | undefined | null): value is T => value !
  * @group Valid
  * @param {unknown} value
  * @returns {boolean} true | false
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/isNull.md}
  */
 export const isNull = (value: unknown): value is null => value === null
 
@@ -189,9 +141,6 @@ export const isNull = (value: unknown): value is null => value === null
  * @param {PlainObject | unknown[]} obj 目标对象或数组
  * @param {PropertyKey} key 指定key值
  * @returns {boolean}
- * @example
- * ```更多示例```
- * {@include ../../../../docs/test/utils/valid/hasKey.md}
  */
 export const hasKey = <T>(obj: T, key: PropertyKey): key is keyof T =>
   obj !== null && obj !== undefined && Object.prototype.hasOwnProperty.call(obj, key)
