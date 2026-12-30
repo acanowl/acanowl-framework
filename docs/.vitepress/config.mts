@@ -37,6 +37,10 @@ export default defineConfig({
     nav: [
       { text: 'Home', link: '/' },
       {
+        text: '指南',
+        items: [{ text: '2.0 迁移指南', link: 'guide/migration-2.0.md' }]
+      },
+      {
         text: '@acanowl 生态',
         items: formatSlideTab(navigation)
       },
