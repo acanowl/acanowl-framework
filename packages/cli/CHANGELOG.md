@@ -9,7 +9,7 @@
   - 目录重构为 `cli` / `commands` / `services` / `config` 分层。
   - 修复 `-r/--registry` 失效、异步遍历未等待、命令输出截断、取消交互报错、命令参数注入等问题；Windows 下改为通过 `node + npm-cli.js` 执行 npm，避免 `execFile('npm.cmd')` 报 `spawn EINVAL`。
   - 自定义指令缓存迁移到 `~/.acanowl/cache`，不再写入全局包安装目录。
-  - 新增 `parseVersions` 单元测试，完善 README。
+  - 新增 `parseVersions`、`formatTable`、`runCommand` / `runShell` 单元测试，完善 README。
 
 ### Patch Changes
 
